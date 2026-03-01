@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complaints – HealthCamp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0e17 0%, #111827 100%);
+      color: #e2e8f0;
+    }
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .gold {
+      color: #d4af37;
+    }
+    .glass {
+      background: rgba(17,24,39,0.45);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212,175,55,0.12);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-900/90 backdrop-blur-md shadow-sm fixed w-full z-50 border-b border-gray-700/50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex items-center space-x-4">
+          <a href="index.html" class="text-3xl font-semibold gold tracking-wider hover:text-amber-400 transition">
+            HealthCamp
+          </a>
+        </div>
+        <div class="hidden md:flex items-center space-x-10">
+          <a href="index.html" class="text-gray-300 hover:text-gold font-medium transition duration-300">Home</a>
+          <a href="dashboard.html" class="text-gray-300 hover:text-gold font-medium transition duration-300">Dashboard</a>
+          <a href="login.html" class="text-gray-300 hover:text-gold font-medium transition duration-300">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="pt-32 pb-20 px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <!-- Page Title -->
+      <div class="text-center mb-16">
+        <h1 class="text-5xl md:text-6xl font-bold gold mb-4">
+          Complaints & Feedback
+        </h1>
+        <p class="text-xl text-gray-300 font-light">
+          Your voice matters. Let us know how we can serve you better.
+        </p>
+      </div>
+
+      <!-- Submit Complaint Form -->
+      <div class="glass rounded-3xl p-10 md:p-14 mb-20">
+        <h2 class="text-3xl font-bold gold mb-10 text-center">
+          Submit a New Complaint
+        </h2>
+
+        <form id="complaintForm" class="space-y-8">
+          <!-- Camp Selection -->
+          <div>
+            <label for="camp" class="block text-gray-300 font-medium mb-4 text-lg tracking-wide">
+              Related Camp
+            </label>
+            <select 
+              id="camp" 
+              required 
+              class="w-full px-7 py-5 bg-gray-900/40 border border-gray-700/60 rounded-2xl text-white focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all duration-300 text-lg"
+            >
+              <option value="">Select a camp</option>
+              <option value="1">Free Diabetes & BP Screening</option>
+              <option value="2">Free Eye Checkup Camp</option>
+              <option value="3">Child Vaccination Camp</option>
+            </select>
+          </div>
+
+          <!-- Complaint Title -->
+          <div>
+            <label for="title" class="block text-gray-300 font-medium mb-4 text-lg tracking-wide">
+              Title
+            </label>
+            <input 
+              type="text" 
+              id="title" 
+              required 
+              class="w-full px-7 py-5 bg-gray-900/40 border border-gray-700/60 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all duration-300 text-lg"
+              placeholder="Briefly describe the issue"
+            />
+          </div>
+
+          <!-- Description -->
+          <div>
+            <label for="description" class="block text-gray-300 font-medium mb-4 text-lg tracking-wide">
+              Description
+            </label>
+            <textarea 
+              id="description" 
+              required 
+              rows="6"
+              class="w-full px-7 py-5 bg-gray-900/40 border border-gray-700/60 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/30 transition-all duration-300 text-lg"
+              placeholder="Please provide more details about your experience or concern..."
+            ></textarea>
+          </div>
+
+          <!-- Optional File Upload -->
+          <div>
+            <label for="attachment" class="block text-gray-300 font-medium mb-4 text-lg tracking-wide">
+              Attach Photo (optional)
+            </label>
+            <input 
+              type="file" 
+              id="attachment" 
+              accept="image/*"
+              class="w-full px-7 py-5 bg-gray-900/40 border border-gray-700/60 rounded-2xl text-white file:bg-gray-800 file:text-gold file:border-0 file:rounded-xl file:px-6 file:py-3 file:cursor-pointer focus:outline-none transition-all duration-300"
+            />
+          </div>
+
+          <!-- Submit -->
+          <button 
+            type="submit"
+            class="w-full bg-gradient-to-r from-gold to-amber-600 text-gray-900 py-5 rounded-full text-lg font-semibold hover:from-amber-600 hover:to-gold transition duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1"
+          >
+            Submit Complaint
+          </button>
+        </form>
+      </div>
+
+      <!-- My Complaints List -->
+      <section>
+        <h2 class="text-4xl font-bold gold text-center mb-12">
+          My Previous Complaints
+        </h2>
+
+        <div class="space-y-8">
+          <!-- Example Complaint Item -->
+          <div class="glass rounded-3xl p-8">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-2xl font-bold gold">
+                Cleanliness Issue at Diabetes Camp
+              </h3>
+              <span class="text-sm text-gray-500">Submitted: 15 March 2026</span>
+            </div>
+            <p class="text-gray-300 mb-6">
+              The camp area was not properly sanitized. Some equipment looked used without cleaning.
+            </p>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-amber-400 font-medium">Status: Resolved</span>
+              <a href="#" class="text-gold hover:text-amber-400 transition">View Details →</a>
+            </div>
+          </div>
+
+          <!-- Second Example -->
+          <div class="glass rounded-3xl p-8">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="text-2xl font-bold gold">
+                Delay in Doctor Consultation
+              </h3>
+              <span class="text-sm text-gray-500">Submitted: 10 March 2026</span>
+            </div>
+            <p class="text-gray-300 mb-6">
+              Wait time was longer than expected. Doctors arrived late.
+            </p>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-amber-400 font-medium">Status: In Review</span>
+              <a href="#" class="text-gold hover:text-amber-400 transition">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <p class="text-lg">© 2026 HealthCamp – Excellence in Care</p>
+    </div>
+  </footer>
+  
+<script src="assets/js/main.js"></script>
+</body>
+</html>

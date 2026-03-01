@@ -1,0 +1,92 @@
+/* ==========================================
+   HealthCamp – Royal & Aesthetic Global Styles
+   ========================================== */
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+p, a, label, button, input, textarea, select {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+/* Gold Accent */
+.gold {
+  color: #d4af37;
+}
+
+.gold-hover:hover {
+  color: #d4af37;
+  transition: color 0.3s ease;
+}
+
+/* Glassmorphism Card (used everywhere) */
+.glass {
+  background: rgba(17, 24, 39, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Smooth Buttons */
+.btn-royal {
+  background: linear-gradient(to right, #d4af37, #b8860b);
+  color: #111827;
+  padding: 1rem 2.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+}
+
+.btn-royal:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 35px rgba(212, 175, 55, 0.3);
+}
+
+/* Input & Form Fields */
+input, textarea, select {
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+/* Scrollbar (optional – very subtle) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8860b;
+}

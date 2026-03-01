@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile – HealthCamp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0e17 0%, #111827 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+    .gold { color: #d4af37; }
+    .glass {
+      background: rgba(17, 24, 39, 0.5);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+    .stat-card {
+      background: rgba(212,175,55,0.05);
+      border: 1px solid rgba(212,175,55,0.15);
+    }
+    .info-row {
+      border-bottom: 1px solid rgba(212,175,55,0.08);
+    }
+    .avatar {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="bg-gray-900/90 backdrop-blur-md shadow-sm fixed w-full z-50 border-b border-gray-700/50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="index.html" class="text-3xl font-bold gold tracking-wider" style="font-family:'Cormorant Garamond',serif;">
+          HealthCamp
+        </a>
+        <div class="flex items-center space-x-6">
+          <a href="dashboard.html" class="text-gray-300 hover:text-white font-medium transition text-sm">Dashboard</a>
+          <button onclick="logout()"
+            class="border border-gray-600 hover:border-red-400 text-gray-300 hover:text-red-400 px-5 py-2 rounded-full text-sm font-medium transition duration-300">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="pt-28 pb-20 max-w-4xl mx-auto px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="mb-10">
+      <h1 class="text-5xl font-bold gold mb-2" style="font-family:'Cormorant Garamond',serif;">My Profile</h1>
+      <p class="text-gray-400">Your personal account details</p>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="glass rounded-3xl p-8 md:p-10 mb-8">
+      <div class="flex items-center gap-7 mb-10 flex-wrap">
+        <!-- Avatar -->
+        <div class="avatar w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-gray-900 flex-shrink-0" id="avatarCircle">
+          ?
+        </div>
+        <div>
+          <h2 class="text-3xl font-bold text-white" id="profileName" style="font-family:'Cormorant Garamond',serif;">Loading...</h2>
+          <p class="text-gray-400 mt-1" id="profileRole">—</p>
+        </div>
+      </div>
+
+      <!-- Info Rows -->
+      <div class="space-y-0 divide-y divide-yellow-900/20">
+        <div class="info-row py-5 flex justify-between items-center">
+          <span class="text-gray-400 text-sm uppercase tracking-wider">Full Name</span>
+          <span class="text-white font-medium" id="infoName">—</span>
+        </div>
+        <div class="info-row py-5 flex justify-between items-center">
+          <span class="text-gray-400 text-sm uppercase tracking-wider">Email</span>
+          <span class="text-white font-medium" id="infoEmail">—</span>
+        </div>
+        <div class="info-row py-5 flex justify-between items-center">
+          <span class="text-gray-400 text-sm uppercase tracking-wider">Role</span>
+          <span class="badge-role px-3 py-1 rounded-full text-sm font-medium" id="infoRole">—</span>
+        </div>
+        <div class="py-5 flex justify-between items-center">
+          <span class="text-gray-400 text-sm uppercase tracking-wider">Member Since</span>
+          <span class="text-white font-medium" id="infoSince">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+      <div class="stat-card rounded-2xl p-6 text-center">
+        <p class="text-4xl font-bold gold" id="statTotal">—</p>
+        <p class="text-gray-400 mt-1 text-sm uppercase tracking-wider">Total Registrations</p>
+      </div>
+      <div class="stat-card rounded-2xl p-6 text-center">
+        <p class="text-4xl font-bold gold" id="statUpcoming">—</p>
+        <p class="text-gray-400 mt-1 text-sm uppercase tracking-wider">Upcoming</p>
+      </div>
+      <div class="stat-card rounded-2xl p-6 text-center">
+        <p class="text-4xl font-bold gold" id="statPast">—</p>
+        <p class="text-gray-400 mt-1 text-sm uppercase tracking-wider">Attended</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="glass rounded-3xl p-8">
+      <h3 class="text-2xl font-bold text-white mb-6" style="font-family:'Cormorant Garamond',serif;">Account Actions</h3>
+      <div class="flex flex-wrap gap-4">
+        <a href="dashboard.html"
+          class="px-6 py-3 rounded-full text-sm font-semibold text-gray-900 transition"
+          style="background: linear-gradient(135deg, #d4af37, #b8860b);">
+          View My Registrations
+        </a>
+        <a href="index.html"
+          class="px-6 py-3 rounded-full text-sm font-semibold border border-yellow-700/40 text-gray-300 hover:border-yellow-500 hover:text-white transition">
+          Browse Camps
+        </a>
+        <button onclick="logout()"
+          class="px-6 py-3 rounded-full text-sm font-semibold border border-red-800/40 text-red-400 hover:border-red-500 hover:text-red-300 transition">
+          Logout
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="bg-gray-950 text-gray-500 py-8 text-center text-sm">
+    © 2026 HealthCamp – Excellence in Care
+  </footer>
+
+  <script src="assets/js/auth.js"></script>
+  <script>
+    if (!requireLogin()) throw new Error('Not logged in');
+
+    const user = getUser();
+
+    function initProfile() {
+      if (!user) return;
+
+      const name = user.full_name || user.email || 'User';
+      const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+
+      document.getElementById('avatarCircle').textContent = initials;
+      document.getElementById('profileName').textContent = name;
+      document.getElementById('profileRole').textContent = user.role === 'admin' ? 'Administrator' : 'Member';
+      document.getElementById('infoName').textContent = user.full_name || '—';
+      document.getElementById('infoEmail').textContent = user.email || '—';
+
+      const roleEl = document.getElementById('infoRole');
+      roleEl.textContent = user.role === 'admin' ? 'Admin' : 'User';
+      roleEl.style.background = user.role === 'admin'
+        ? 'rgba(212,175,55,0.15)'
+        : 'rgba(99,102,241,0.15)';
+      roleEl.style.color = user.role === 'admin' ? '#d4af37' : '#a5b4fc';
+      roleEl.style.border = user.role === 'admin'
+        ? '1px solid rgba(212,175,55,0.3)'
+        : '1px solid rgba(99,102,241,0.3)';
+
+      document.getElementById('infoSince').textContent = new Date().getFullYear();
+    }
+
+    async function loadStats() {
+      try {
+        const response = await authFetch('/api/registrations/my');
+        const json = await response.json();
+        const registrations = json.registrations || [];
+        const today = new Date();
+        const upcoming = registrations.filter(r => new Date(r.health_camps?.camp_date) >= today);
+        const past = registrations.filter(r => new Date(r.health_camps?.camp_date) < today);
+
+        document.getElementById('statTotal').textContent = registrations.length;
+        document.getElementById('statUpcoming').textContent = upcoming.length;
+        document.getElementById('statPast').textContent = past.length;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initProfile();
+      loadStats();
+    });
+  </script>
+</body>
+</html>
